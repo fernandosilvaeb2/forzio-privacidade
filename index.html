@@ -45,18 +45,18 @@
   <h2>2. Dados que coletamos</h2>
   <table>
     <tr><th>Categoria</th><th>Dados</th><th>Para quê</th></tr>
-    <tr><td>Conta (login com Google)</td><td>Nome, endereço de e-mail e identificador da sua conta Google</td><td>Criar e identificar sua conta, manter você conectado e mostrar seu nome ao professor que você escolheu seguir</td></tr>
+    <tr><td>Conta</td><td>Nome e endereço de e-mail. No login com Google, também o identificador da sua conta Google. No cadastro com e-mail, a senha que você cria (guardada apenas de forma criptografada, sem que ninguém possa lê-la)</td><td>Criar e identificar sua conta, manter você conectado e mostrar seu nome ao professor que você escolheu seguir</td></tr>
     <tr><td>Fichas e treinos</td><td>Fichas, exercícios, séries, repetições, cargas, dias da semana, observações e datas dos treinos realizados</td><td>Funcionamento principal do app: montar fichas, registrar execuções e mostrar histórico e evolução</td></tr>
     <tr><td>Perfil físico</td><td>Peso, altura, data de nascimento, dias de treino por semana e histórico de peso</td><td>Calcular o IMC e exibir gráficos da sua evolução</td></tr>
     <tr><td>Foto de perfil (opcional)</td><td>Imagem que você tira com a câmera ou escolhe na galeria</td><td>Exibir no seu perfil</td></tr>
     <tr><td>Papel no app</td><td>Se você é aluno ou professor, e os vínculos criados por códigos de ficha ou convite</td><td>Permitir o compartilhamento de fichas entre professor e aluno</td></tr>
   </table>
-  <p>O app pede acesso à <strong>câmera</strong> e à <strong>galeria</strong> somente quando você escolhe uma foto de perfil. Ele não acessa sua localização, seus contatos, seu microfone nem outros arquivos do aparelho. O login com Google usa apenas os escopos de <em>perfil</em> e <em>e-mail</em>. O app não acessa seu Google Drive, Gmail nem outros dados da conta Google.</p>
+  <p>O app pede acesso à <strong>câmera</strong> e à <strong>galeria</strong> somente quando você escolhe uma foto de perfil. Ele não acessa sua localização, seus contatos, seu microfone nem outros arquivos do aparelho. Você pode entrar com sua conta Google ou criar uma conta com e-mail e senha. O login com Google usa apenas os escopos de <em>perfil</em> e <em>e-mail</em>. O app não acessa seu Google Drive, Gmail nem outros dados da conta Google.</p>
 
   <h2>3. Onde os dados ficam e quem os processa</h2>
   <ul>
-    <li><strong>Supabase</strong> (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">política de privacidade</a>): hospeda o banco de dados, a autenticação e o armazenamento das fotos de perfil. As fotos ficam num repositório privado, acessível apenas pela sua conta por meio de links temporários.</li>
-    <li><strong>Google</strong> (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade</a>): realiza o login com sua conta Google.</li>
+    <li><strong>Supabase</strong> (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">política de privacidade</a>): hospeda o banco de dados, a autenticação (incluindo o envio do e-mail de confirmação de cadastro) e o armazenamento das fotos de perfil. As fotos ficam num repositório privado, acessível apenas pela sua conta por meio de links temporários.</li>
+    <li><strong>Google</strong> (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade</a>): realiza o login com sua conta Google, quando você escolhe essa opção.</li>
   </ul>
   <p>Esses fornecedores tratam os dados apenas para prestar o serviço ao aplicativo. Os servidores podem ficar fora do Brasil. Nesse caso, a transferência internacional segue as garantias previstas na LGPD e nos contratos desses fornecedores.</p>
   <p>Parte dos dados (por exemplo, o resumo das suas fichas e do seu perfil) também fica em cache no próprio aparelho, para o app abrir mais rápido. Esse cache é apagado quando você sai da conta, limpa os dados do app ou o desinstala.</p>
@@ -81,15 +81,23 @@
   <p>Toda comunicação entre o app e os servidores é criptografada (HTTPS/TLS). Cada usuário só acessa os próprios dados, conforme as regras de acesso do banco. Nenhuma chave administrativa fica dentro do aplicativo.</p>
 
   <h2>7. Por quanto tempo guardamos</h2>
-  <p>Os dados ficam guardados enquanto sua conta existir. Quando a conta é excluída, todos os dados ligados a ela são apagados: perfil, perfil físico, histórico de peso, fichas, treinos, vínculos e foto. Cópias de segurança dos fornecedores são eliminadas nos ciclos normais de retenção deles.</p>
+  <p>Os dados ficam guardados enquanto sua conta existir. Quando a conta é excluída, todos os dados ligados a ela são apagados na hora do banco de dados do app: perfil, perfil físico, histórico de peso, fichas, treinos, vínculos e foto. Se você era professor, seus alunos perdem o vínculo com você, mas mantêm as cópias das fichas que importaram, que pertencem à conta deles. Cópias de segurança dos fornecedores são eliminadas nos ciclos normais de retenção deles.</p>
 
   <h2 id="exclusao-de-conta">8. Exclusão da conta e dos dados</h2>
-  <p>Você pode excluir fichas, registros de treino e registros de peso a qualquer momento nas telas do app. Para <strong>excluir sua conta e todos os dados associados</strong>:</p>
+  <p>Você pode excluir fichas, registros de treino e registros de peso a qualquer momento nas telas do app. Para <strong>excluir sua conta e todos os dados associados</strong>, há duas formas:</p>
+  <p><strong>Pelo aplicativo (imediato):</strong></p>
+  <ol>
+    <li>abra o Forzio e entre na sua conta;</li>
+    <li>toque na aba <strong>Perfil</strong> e, no fim da tela, em <strong>Excluir minha conta</strong>;</li>
+    <li>digite <strong>EXCLUIR</strong> para confirmar e toque em <strong>Excluir conta definitivamente</strong>.</li>
+  </ol>
+  <p>A conta e todos os dados listados no item 7 são apagados na hora do banco de dados do app, a sessão é encerrada e o app limpa o que tinha guardado no aparelho. Se você entrou com o Google, o acesso do Forzio à sua conta Google também é revogado.</p>
+  <p><strong>Por e-mail (se não conseguir acessar o app):</strong></p>
   <ul>
-    <li>envie um e-mail para <a href="mailto:fernandosilvaeb2@gmail.com?subject=Forzio%20-%20Excluir%20minha%20conta">fernandosilvaeb2@gmail.com</a> com o assunto <em>“Forzio - Excluir minha conta”</em>, a partir do mesmo e-mail da conta Google usada no app;</li>
+    <li>envie um e-mail para <a href="mailto:fernandosilvaeb2@gmail.com?subject=Forzio%20-%20Excluir%20minha%20conta">fernandosilvaeb2@gmail.com</a> com o assunto <em>“Forzio - Excluir minha conta”</em>, a partir do mesmo e-mail da conta usada no app (Google ou e-mail e senha);</li>
     <li>a exclusão é concluída em até <strong>30 dias</strong>, e você recebe uma confirmação por e-mail.</li>
   </ul>
-  <p>Você também pode revogar o acesso do Forzio à sua conta Google em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
+  <p>A exclusão é definitiva e não pode ser desfeita. Se você entrou com o Google, também pode revogar o acesso do Forzio à sua conta Google em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
 
   <h2>9. Seus direitos (LGPD)</h2>
   <p>Você pode, a qualquer momento: confirmar se tratamos seus dados; acessá-los; corrigir dados incompletos ou desatualizados (a maioria pelas próprias telas do app); pedir a portabilidade; pedir a eliminação; e revogar o consentimento. Para isso, escreva para o e-mail do item 11. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
